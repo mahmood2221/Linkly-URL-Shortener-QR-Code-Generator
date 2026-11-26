@@ -1,3 +1,4 @@
+
 # Linkly — URL Shortener & QR Code Generator
 
 تطبيق اختصار روابط وتوليد رموز **QR Code** مبني باستخدام **Laravel 10** و**PHP** و**MySQL** و**Tailwind CSS**، مع دعم واجهة برمجية (API) واختبارات آلية.
@@ -21,8 +22,8 @@
 1. استنساخ المستودع والدخول إلى المجلد:
 
    ```bash
-   git clone [https://github.com/mahmood2221/linkly.git](https://github.com/mahmood2221/linkly.git)
-   cd linkly
+   git clone https://github.com/mahmood2221/Linkly-URL-Shortener-QR-Code-Generator.git
+   cd Linkly-URL-Shortener-QR-Code-Generator
    ```
 2. تثبيت حزم PHP:
 
@@ -35,7 +36,7 @@
    cp .env.example .env
    php artisan key:generate
    ```
-4. ضبط بيانات قاعدة البيانات في `.env` ثم تشغيل الهجرات:
+4. ضبط بيانات قاعدة البيانات في `.env` (مثل `DB_DATABASE=linkly_db`) ثم تشغيل الهجرات:
 
    ```bash
    php artisan migrate
@@ -46,9 +47,21 @@
    php artisan serve
    ```
 
+## استخدام الواجهة البرمجية (API)
+
+**إنشاء رابط مختصر وتوليد QR Code:**
+
+- **Endpoint:** `POST /api/shorten`
+- **Body (JSON):**
+  ```json
+  {
+    "original_url": "https://example.com/article",
+    "custom_alias": "my-link"
+  }
+  ```
+
 ## تشغيل الاختبارات
 
 ```bash
 php artisan test
-```<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 ```
