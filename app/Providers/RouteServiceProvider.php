@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 
+
+
 class RouteServiceProvider extends ServiceProvider
 {
     /**
@@ -24,9 +26,15 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        RateLimiter::for('api', function (Request $request) {
-            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
-        });
+    RateLimiter::for('shorten-links', function (Request $request) {
+    $key = $request->user()?->id ?: $request->ip();
+
+    return Limit::perMinute(10)->by($key)->response(function (Request $request, array $headers) {
+        return response()->json([
+            'message' => 'تجاوزت الحد المسموح لإنشاء الروابط. حاول مجدداً بعد دقيقة.',
+        ], 429, $headers);
+    });
+});
 
         $this->routes(function () {
             Route::middleware('api')
